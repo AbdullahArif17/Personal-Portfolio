@@ -1,3 +1,5 @@
+export const MAX_HISTORY_ITEMS = 20
+
 export type PortfolioChatRole = "user" | "assistant"
 
 export interface PortfolioChatMessage {
@@ -20,7 +22,7 @@ export async function sendPortfolioMessage(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       message,
-      history: history.map(({ role, content }) => ({ role, content })),
+      history: history.slice(-MAX_HISTORY_ITEMS).map(({ role, content }) => ({ role, content })),
     }),
     signal,
   })

@@ -2,7 +2,7 @@ export interface SanityProject {
 	_id: string
 	title: string
 	description: string
-	image: {
+	image?: {
 	  asset: {
 		_ref: string
 		_type: string

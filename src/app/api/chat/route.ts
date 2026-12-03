@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server"
+import { MAX_HISTORY_ITEMS } from "@/lib/portfolioChat"
 
 export const dynamic = "force-dynamic"
 export const maxDuration = 120
 
 const MAX_MESSAGE_LENGTH = 2000
-const MAX_HISTORY_ITEMS = 20
 const REQUEST_TIMEOUT_MS = 110_000
 
 type ChatRole = "user" | "assistant"

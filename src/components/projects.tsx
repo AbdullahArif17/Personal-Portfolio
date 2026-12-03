@@ -7,74 +7,68 @@ import { ExternalLink, Github, ArrowUpRight, Grid, List } from "lucide-react";
 import { client, urlFor, featuredProjectsQuery } from "@/sanity/lib/sanity";
 import type { SanityProject } from "@/types/sanity";
 
-// Realistic fallback projects reflecting Ahmed Shahid / Abdullah Arif high-tier projects
+// Keep the featured projects available when the Sanity request fails.
 const fallbackProjects: SanityProject[] = [
   {
-    _id: "1",
-    title: "Food Stall Management System",
-    description: "A robust full-stack management system built for local food vendors, featuring secure checkouts, live vendor charts, and inventory tracking dashboards.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["React", "Express JS", "MongoDB", "Cloudinary", "Shad CN", "Chart JS"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "e-shop",
+    title: "E-Shop & Cart Experience",
+    description: "A mobile-first store with a product catalog, shopping cart, checkout, and order confirmation.",
+    technologies: ["Next.js", "Tailwind CSS", "Sanity", "Figma"],
+    githubUrl: "https://github.com/AbdullahArif17/Hackathon3",
+    liveUrl: "https://hackathon3-snowy-alpha.vercel.app/",
     featured: true,
     order: 1,
   },
   {
-    _id: "2",
-    title: "Weather App — Real-Time",
-    description: "A real-time weather details service delivering live forecasts based on current locations, featuring wind status, sunrise tracking, and dynamic icons.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["React", "Axios", "Tailwind CSS", "Ant Design", "Open-Weather API"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "resume-builder",
+    title: "Resume Builder",
+    description: "Build a resume with a live preview, toggle sections, and export the result as a PDF.",
+    technologies: ["TypeScript", "JavaScript", "CSS", "HTML"],
+    githubUrl: "https://github.com/AbdullahArif17/Hackathon",
+    liveUrl: "https://hackathon-xi-woad.vercel.app/",
     featured: true,
     order: 2,
   },
   {
-    _id: "3",
-    title: "Saylani Welfare Mobile App",
-    description: "A cutting edge mobile app streamlining food distributions, tracking charity funds, and providing instant updates using clean react native code.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["React Native", "Expo", "Expo-Camera", "Tailwind CSS", "Zod", "Axios"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "sanity-blog",
+    title: "Sanity-Powered Blog",
+    description: "A responsive blog with a Sanity Studio editing workflow, live previews, and static pages.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity"],
+    githubUrl: "https://github.com/AbdullahArif17/Sanity-CMS-Blog",
+    liveUrl: "https://blog-sanity-beryl.vercel.app/",
     featured: true,
     order: 3,
   },
   {
-    _id: "4",
-    title: "Nike Store Showcase",
-    description: "A premium responsive landing page featuring smooth scrolling, interactive cards, bold color patterns, and rich visual transitions.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["React", "Tailwind CSS", "AOS", "Framer Motion", "Typed JS"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "weather-widget",
+    title: "Weather Widget",
+    description: "A responsive widget that shows current conditions and an hourly forecast.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Weather API"],
+    githubUrl: "https://github.com/AbdullahArif17/Weather-Widget",
+    liveUrl: "https://weather-widget-eight-theta.vercel.app/",
     featured: true,
     order: 4,
   },
   {
-    _id: "5",
-    title: "Sushi Master Restaurant",
-    description: "A minimalist restaurant concept page designed with smooth keyframe animations, grid arrangements, and pixel-perfect responsiveness.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["HTML5", "CSS3", "JavaScript", "Animate.css"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "robotics-book",
+    title: "Humanoid & Robotics Book",
+    description: "An interactive robotics book with a chatbot that answers questions about the text.",
+    technologies: ["Python", "TypeScript", "RAG", "CSS", "GitHub Actions"],
+    githubUrl: "https://github.com/AbdullahArif17/Humanoid_And_Robotis_Book",
+    liveUrl: "https://humanoid-and-robotis-book-hackathon.vercel.app/",
     featured: true,
     order: 5,
   },
   {
-    _id: "6",
-    title: "Taskify — Full-Stack To-Do",
-    description: "A modern workspace management dashboard that empowers teams to organize tasks, assign roles, and track project deadlines in real time.",
-    image: { asset: { _ref: "", _type: "reference" }, _type: "image" },
-    technologies: ["Next JS", "Typescript", "Express JS", "MongoDB", "Shad CN", "Tailwind CSS"],
-    liveUrl: "https://github.com/AbdullahArif17",
-    githubUrl: "https://github.com/AbdullahArif17",
+    _id: "ai-chatbot",
+    title: "AI Chatbot",
+    description: "A conversational interface built with Next.js and Google's Gemini API.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini", "Google API"],
+    githubUrl: "https://github.com/AbdullahArif17/ai-chatbot",
+    liveUrl: "https://ai-chatbot-beta-pearl.vercel.app/",
     featured: true,
     order: 6,
-  }
+  },
 ];
 
 export default function Projects() {
@@ -175,7 +169,7 @@ export default function Projects() {
                       Deep expertise in full-stack development, interactive interfaces and scalable APIs.
                     </p>
                     <p className="text-zinc-400 text-sm leading-relaxed max-w-lg">
-                      Hover over any project on the right to reveal its details, core technologies, and repository links. I focus on clean code architectures and rich micro-interactions.
+                      Select a project to see its details, technologies, and links. I focus on clean code architectures and rich micro-interactions.
                     </p>
                   </div>
 
@@ -241,30 +235,31 @@ export default function Projects() {
                   {projects.map((project, index) => {
                     const isActive = index === activeProjectIndex;
                     return (
-                      <div
+                      <button
                         key={project._id}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => setActiveProjectIndex(index)}
                         onMouseEnter={() => setActiveProjectIndex(index)}
-                        className="py-8 border-b border-zinc-800 cursor-pointer flex items-center justify-between group transition-all duration-300 hover:pl-4"
+                        className="w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-400 py-8 border-b border-zinc-800 cursor-pointer flex items-center justify-between group transition-all duration-300 hover:pl-4"
                       >
-                        <div className="space-y-2">
-                          <h3
-                            className={`text-xl md:text-2xl font-bold tracking-wider uppercase transition-all duration-300 flex items-center gap-3 ${
-                              isActive
-                                ? "text-[#8b5cf6] font-black"
-                                : "text-zinc-500 group-hover:text-white"
-                            }`}
-                          >
-                            {isActive && (
-                              <motion.span
-                                layoutId="activeProjectDot"
-                                className="inline-block w-2.5 h-2.5 rounded-full bg-[#8b5cf6] shadow-[0_0_10px_#8b5cf6]"
-                                transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                              />
-                            )}
-                            {project.title}
-                          </h3>
-                        </div>
-                        <div className="flex items-center justify-center">
+                        <span
+                          className={`text-xl md:text-2xl font-bold tracking-wider uppercase transition-all duration-300 flex items-center gap-3 ${
+                            isActive
+                              ? "text-[#8b5cf6] font-black"
+                              : "text-zinc-500 group-hover:text-white"
+                          }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="activeProjectDot"
+                              className="inline-block w-2.5 h-2.5 rounded-full bg-[#8b5cf6] shadow-[0_0_10px_#8b5cf6]"
+                              transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                            />
+                          )}
+                          {project.title}
+                        </span>
+                        <span className="flex items-center justify-center">
                           <ArrowUpRight
                             className={`h-6 w-6 transition-all duration-300 ${
                               isActive
@@ -272,8 +267,8 @@ export default function Projects() {
                                 : "text-zinc-600 group-hover:text-white group-hover:rotate-45"
                             }`}
                           />
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
@@ -321,10 +316,11 @@ export default function Projects() {
                       )}
 
                       {/* Hover floating overlay buttons */}
-                      <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
                         {project.liveUrl && project.liveUrl !== "#" && (
                           <a
                             href={project.liveUrl}
+                            aria-label={`Open demo for ${project.title}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"
@@ -335,6 +331,7 @@ export default function Projects() {
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
+                            aria-label={`View source for ${project.title}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"

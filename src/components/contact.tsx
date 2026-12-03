@@ -13,7 +13,8 @@ export default function Contact() {
     setLoading(true)
     setMessage(null)
 
-    const formData = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const formData = new FormData(form)
     const data = Object.fromEntries(formData.entries())
 
     try {
@@ -24,9 +25,9 @@ export default function Contact() {
       })
 
       const json = await res.json()
-      if (json.success) {
+      if (res.ok && json.success) {
         setMessage({ text: "Message sent successfully! I'll get back to you soon.", isError: false })
-        e.currentTarget.reset()
+        form.reset()
       } else {
         setMessage({ text: json.error || "Failed to send message. Please try again.", isError: true })
       }

@@ -83,6 +83,14 @@ export async function POST(req: Request) {
       `,
     });
 
+    if (data.error) {
+      console.error("Contact email rejected:", data.error.name);
+      return NextResponse.json(
+        { success: false, error: "Unable to send your message. Please try again later." },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json({ success: true, data });
   } catch (error) {
     console.error("Email send error:", error);
