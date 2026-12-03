@@ -24,3 +24,5 @@ On 2026-12-04 the local production build, ESLint, and all nine Python 3.12 backe
 ## Production deployment
 
 The production portfolio is [my-portfolio-nine-chi-62.vercel.app](https://my-portfolio-nine-chi-62.vercel.app/). Vercel builds from the connected GitHub repository’s `master` branch. Check the deployment status for the release commit and smoke-test the public hostname after each release.
+
+On 2026-12-04 Vercel deployed application commit `6308452` to production. The public homepage returned HTTP 200 and served the updated project controls. Chromium selected Resume Builder with Enter. Both the contact and chat endpoints returned HTTP 400 for empty submissions. [Vercel release](https://vercel.com/abdullahs-projects-29d79fb9/my-portfolio/BwZhRLihzy2tHyLmAGwPM9PoqaN4)
