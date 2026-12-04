@@ -30,8 +30,8 @@ const featuredProjects: (SanityProject & {
     description: "Grades scanned answer sheets with OpenCV, flags low-confidence scans for review, and exports class results as CSV.",
     technologies: ["Next.js", "FastAPI", "OpenCV", "PostgreSQL"],
     preview: {
-      src: "/projects/markwise-answer-sheet.webp",
-      alt: "Sample Markwise OMR examination sheet with filled answer bubbles",
+      src: "/projects/markwise-dashboard.webp",
+      alt: "Markwise OMR admin dashboard with exam statistics and exam cards",
     },
     githubUrl: "https://github.com/AbdullahArif17/OMR-project",
     liveUrl: "https://omr-project-rosy.vercel.app/",
@@ -41,6 +41,10 @@ const featuredProjects: (SanityProject & {
   {
     _id: "taskflow",
     title: "TaskFlow AI",
+    preview: {
+      src: "/projects/taskflow-landing.webp",
+      alt: "TaskFlow AI landing page with a visual task planning workflow",
+    },
     description: "Turns goals into actionable plans with Gemini and tracks progress in a dashboard with Supabase persistence and Stripe subscriptions.",
     technologies: ["Next.js", "FastAPI", "Supabase", "Gemini", "Stripe"],
     githubUrl: "https://github.com/AbdullahArif17/taskflow-ai",
@@ -265,9 +269,9 @@ export default function Projects() {
               className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
             >
               {projects.map((project, index) => {
-                const preview = project.image?.asset?._ref
+                const preview = project.preview ?? (project.image?.asset?._ref
                   ? { src: urlFor(project.image).width(800).height(500).quality(90).url(), alt: project.title }
-                  : project.preview;
+                  : undefined);
                 return (
                   <motion.div
                     key={project._id}
@@ -283,7 +287,7 @@ export default function Projects() {
                           src={preview.src}
                           alt={preview.alt}
                           fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className={`object-cover transition-transform duration-500 group-hover:scale-105 ${project.preview ? "object-top" : ""}`}
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                       ) : (
