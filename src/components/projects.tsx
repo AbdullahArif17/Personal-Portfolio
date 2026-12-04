@@ -63,36 +63,28 @@ const featuredProjects: (SanityProject & {
     order: 4,
   },
   {
-    _id: "seat-selector",
-    title: "Smart Seat Selector",
-    preview: {
-      src: "/projects/smart-seat-selector.webp",
-      alt: "Smart Seat Selector seating map with available and booked seats",
-    },
-    description: "Seat booking app that puts Python data structures to work in hall layouts, seat selection, and reservations backed by Neon.",
-    technologies: ["Next.js", "TypeScript", "FastAPI", "Neon"],
-    githubUrl: "https://github.com/AbdullahArif17/smart-seat-selector",
-    liveUrl: "https://smart-seat-selector.vercel.app/",
+    _id: "e-shop",
+    title: "E-Shop & Cart Experience",
+    description: "A mobile-first store with a product catalog, shopping cart, checkout, and order confirmation.",
+    technologies: ["Next.js", "Tailwind CSS", "Sanity", "Figma"],
+    githubUrl: "https://github.com/AbdullahArif17/Hackathon3",
+    liveUrl: "https://hackathon3-snowy-alpha.vercel.app/",
     featured: true,
     order: 5,
   },
   {
-    _id: "timeless",
-    title: "Timeless Collections",
-    preview: {
-      src: "/projects/timeless-collections.webp",
-      alt: "Timeless Collections fragrance storefront homepage",
-    },
-    description: "Fragrance storefront with a Sanity-powered catalog, product search, a shopping cart, and customer accounts.",
-    technologies: ["Next.js", "TypeScript", "Sanity", "NextAuth.js"],
-    githubUrl: "https://github.com/AbdullahArif17/timeless-fragrance",
-    liveUrl: "https://timeless-fragrance.vercel.app/",
+    _id: "sanity-blog",
+    title: "Sanity-Powered Blog",
+    description: "A responsive blog with a Sanity Studio editing workflow, live previews, and static pages.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity"],
+    githubUrl: "https://github.com/AbdullahArif17/Sanity-CMS-Blog",
+    liveUrl: "https://blog-sanity-beryl.vercel.app/",
     featured: true,
     order: 6,
   },
 ];
 
-function repositoryKey(url?: string) {
+function projectUrlKey(url?: string) {
   return url?.replace(/\/$/, "").toLowerCase();
 }
 
@@ -105,10 +97,16 @@ export default function Projects() {
     let active = true;
     client.fetch<SanityProject[]>(featuredProjectsQuery).then((data) => {
       if (!active) return;
-      const images = new Map(data.map((project) => [repositoryKey(project.githubUrl), project.image]));
+      const images = new Map<string, SanityProject["image"]>();
+      for (const project of data) {
+        for (const url of [project.githubUrl, project.liveUrl]) {
+          const key = projectUrlKey(url);
+          if (key && project.image?.asset?._ref) images.set(key, project.image);
+        }
+      }
       setProjects(featuredProjects.map((project) => ({
         ...project,
-        image: images.get(repositoryKey(project.githubUrl)),
+        image: images.get(projectUrlKey(project.githubUrl) ?? "") ?? images.get(projectUrlKey(project.liveUrl) ?? ""),
       })));
     }).catch((error) => {
       console.error("Error fetching project images from Sanity:", error);
