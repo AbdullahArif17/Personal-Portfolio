@@ -39,16 +39,6 @@ const featuredProjects: SanityProject[] = [
     order: 3,
   },
   {
-    _id: "seat-selector",
-    title: "Smart Seat Selector",
-    description: "Seat booking app that puts Python data structures to work in hall layouts, seat selection, and reservations backed by Neon.",
-    technologies: ["Next.js", "TypeScript", "FastAPI", "Neon"],
-    githubUrl: "https://github.com/AbdullahArif17/smart-seat-selector",
-    liveUrl: "https://smart-seat-selector.vercel.app/",
-    featured: true,
-    order: 4,
-  },
-  {
     _id: "robotics-book",
     title: "Humanoid & Robotics Book",
     description: "Interactive textbook on ROS 2 and robotics simulation with a retrieval-based assistant that answers questions about the text.",
@@ -56,17 +46,7 @@ const featuredProjects: SanityProject[] = [
     githubUrl: "https://github.com/AbdullahArif17/Humanoid_And_Robotis_Book",
     liveUrl: "https://humanoid-and-robotis-book-hackathon.vercel.app/",
     featured: true,
-    order: 5,
-  },
-  {
-    _id: "timeless",
-    title: "Timeless Collections",
-    description: "Fragrance storefront with a Sanity-powered catalog, product search, a shopping cart, and customer accounts.",
-    technologies: ["Next.js", "TypeScript", "Sanity", "NextAuth.js"],
-    githubUrl: "https://github.com/AbdullahArif17/timeless-fragrance",
-    liveUrl: "https://timeless-fragrance.vercel.app/",
-    featured: true,
-    order: 6,
+    order: 4,
   },
 ];
 
