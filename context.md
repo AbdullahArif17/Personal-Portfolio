@@ -6,7 +6,7 @@ The repository root contains the Next.js portfolio deployed on Vercel. The FastA
 
 - The contact form posts to `/api/contact`. A successful Resend submission clears the form. A provider rejection returns HTTP 502 and leaves the visitor’s draft available to retry.
 - The chat widget keeps the full conversation on screen and sends the latest 20 history entries to `/api/chat`. The Vercel frontend proxies those requests to `PORTFOLIO_CHAT_API_URL`.
-- The featured lineup in `src/components/projects.tsx` is OpenScout Intelligence, Markwise OMR, TaskFlow AI, and Humanoid & Robotics Book. The cards load immediately. OpenScout uses a dashboard image from its GitHub repository. Markwise and TaskFlow use the provided dashboard and landing-page screenshots. Sanity supplies images for cards without bundled previews when their GitHub URLs match. Showcase List supports hover, tap, Enter, and Space.
+- The featured lineup in `src/components/projects.tsx` is OpenScout Intelligence, Markwise OMR, TaskFlow AI, Humanoid & Robotics Book, Smart Seat Selector, and Timeless Collections. The cards load immediately. OpenScout uses a dashboard image from its GitHub repository. Markwise and TaskFlow use the provided dashboard and landing-page screenshots. Smart Seat Selector and Timeless Collections use screenshots from their public demos. Sanity supplies images for cards without bundled previews when their GitHub URLs match. Showcase List supports hover, tap, Enter, and Space.
 - Google Analytics initializes once from the root layout when `NEXT_PUBLIC_GA_ID` contains a GA4 measurement ID. Set the variable in the intended Vercel environment before building.
 
 ## Build scope

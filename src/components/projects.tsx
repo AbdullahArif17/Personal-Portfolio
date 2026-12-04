@@ -62,6 +62,34 @@ const featuredProjects: (SanityProject & {
     featured: true,
     order: 4,
   },
+  {
+    _id: "seat-selector",
+    title: "Smart Seat Selector",
+    preview: {
+      src: "/projects/smart-seat-selector.webp",
+      alt: "Smart Seat Selector seating map with available and booked seats",
+    },
+    description: "Seat booking app that puts Python data structures to work in hall layouts, seat selection, and reservations backed by Neon.",
+    technologies: ["Next.js", "TypeScript", "FastAPI", "Neon"],
+    githubUrl: "https://github.com/AbdullahArif17/smart-seat-selector",
+    liveUrl: "https://smart-seat-selector.vercel.app/",
+    featured: true,
+    order: 5,
+  },
+  {
+    _id: "timeless",
+    title: "Timeless Collections",
+    preview: {
+      src: "/projects/timeless-collections.webp",
+      alt: "Timeless Collections fragrance storefront homepage",
+    },
+    description: "Fragrance storefront with a Sanity-powered catalog, product search, a shopping cart, and customer accounts.",
+    technologies: ["Next.js", "TypeScript", "Sanity", "NextAuth.js"],
+    githubUrl: "https://github.com/AbdullahArif17/timeless-fragrance",
+    liveUrl: "https://timeless-fragrance.vercel.app/",
+    featured: true,
+    order: 6,
+  },
 ];
 
 function repositoryKey(url?: string) {
