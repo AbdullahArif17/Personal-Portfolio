@@ -8,12 +8,18 @@ import { client, urlFor, featuredProjectsQuery } from "@/sanity/lib/sanity";
 import type { SanityProject } from "@/types/sanity";
 
 // The portfolio owns the selection and order. Sanity supplies matching project images.
-const featuredProjects: SanityProject[] = [
+const featuredProjects: (SanityProject & {
+  preview?: { src: string; alt: string };
+})[] = [
   {
     _id: "openscout",
     title: "OpenScout Intelligence",
     description: "Football scouting dashboard with player similarity rankings, interactive shot maps, and live match analysis.",
     technologies: ["Rust", "Axum", "PostgreSQL", "Next.js", "Python"],
+    preview: {
+      src: "/projects/openscout-dashboard.webp",
+      alt: "OpenScout Intelligence dashboard with football scouting data and charts",
+    },
     githubUrl: "https://github.com/AbdullahArif17/openscout-intelligence",
     featured: true,
     order: 1,
@@ -23,6 +29,10 @@ const featuredProjects: SanityProject[] = [
     title: "Markwise OMR",
     description: "Grades scanned answer sheets with OpenCV, flags low-confidence scans for review, and exports class results as CSV.",
     technologies: ["Next.js", "FastAPI", "OpenCV", "PostgreSQL"],
+    preview: {
+      src: "/projects/markwise-answer-sheet.webp",
+      alt: "Sample Markwise OMR examination sheet with filled answer bubbles",
+    },
     githubUrl: "https://github.com/AbdullahArif17/OMR-project",
     liveUrl: "https://omr-project-rosy.vercel.app/",
     featured: true,
@@ -254,90 +264,95 @@ export default function Projects() {
               transition={{ duration: 0.5 }}
               className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
             >
-              {projects.map((project, index) => (
-                <motion.div
-                  key={project._id}
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="flex flex-col border border-zinc-800 bg-[#0a0a0c] rounded-xl overflow-hidden hover:shadow-[0_10px_30px_rgba(139,92,246,0.1)] hover:border-zinc-700 transition duration-300"
-                >
-                  {/* Image Header with standard dynamic gradient bg */}
-                  <div className="relative aspect-[16/10] bg-gradient-to-tr from-zinc-950 to-zinc-900 border-b border-zinc-800 overflow-hidden group">
-                    {project.image?.asset?._ref ? (
-                      <Image
-                        src={urlFor(project.image).width(800).height(500).quality(90).url()!}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                    ) : (
-                      /* Modern CSS vector mock background */
-                      <div className="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/10 to-indigo-900/10 flex items-center justify-center p-6">
-                        <span aria-hidden="true" className="text-center text-2xl font-black uppercase tracking-tight text-violet-200">
-                          {project.title}
-                        </span>
+              {projects.map((project, index) => {
+                const preview = project.image?.asset?._ref
+                  ? { src: urlFor(project.image).width(800).height(500).quality(90).url(), alt: project.title }
+                  : project.preview;
+                return (
+                  <motion.div
+                    key={project._id}
+                    initial={{ opacity: 0, y: 25 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.05 }}
+                    className="flex flex-col border border-zinc-800 bg-[#0a0a0c] rounded-xl overflow-hidden hover:shadow-[0_10px_30px_rgba(139,92,246,0.1)] hover:border-zinc-700 transition duration-300"
+                  >
+                    {/* Image Header with standard dynamic gradient bg */}
+                    <div className="relative aspect-[16/10] bg-gradient-to-tr from-zinc-950 to-zinc-900 border-b border-zinc-800 overflow-hidden group">
+                      {preview ? (
+                        <Image
+                          src={preview.src}
+                          alt={preview.alt}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      ) : (
+                        /* Modern CSS vector mock background */
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/10 to-indigo-900/10 flex items-center justify-center p-6">
+                          <span aria-hidden="true" className="text-center text-2xl font-black uppercase tracking-tight text-violet-200">
+                            {project.title}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Hover floating overlay buttons */}
+                      <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+                        {project.liveUrl && project.liveUrl !== "#" && (
+                          <a
+                            href={project.liveUrl}
+                            aria-label={`Open demo for ${project.title}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            aria-label={`View source for ${project.title}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"
+                          >
+                            <Github className="h-4 w-4" />
+                          </a>
+                        )}
                       </div>
-                    )}
-
-                    {/* Hover floating overlay buttons */}
-                    <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-                      {project.liveUrl && project.liveUrl !== "#" && (
-                        <a
-                          href={project.liveUrl}
-                          aria-label={`Open demo for ${project.title}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          aria-label={`View source for ${project.title}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-black/80 hover:bg-[#8b5cf6] text-white transition-colors"
-                        >
-                          <Github className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Description body */}
-                  <div className="p-6 flex-grow flex flex-col space-y-4 justify-between">
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-black uppercase tracking-wider text-white">
-                        {project.title}
-                      </h3>
-                      <p className="text-zinc-400 text-xs leading-relaxed line-clamp-3">
-                        {project.description}
-                      </p>
                     </div>
 
-                    {/* Tech Pills */}
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.technologies.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="bg-zinc-900 text-zinc-300 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 border border-zinc-800"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 5 && (
-                        <span className="bg-zinc-900 text-zinc-400 text-[9px] font-bold uppercase tracking-widest px-2 py-1 border border-zinc-800">
-                          +{project.technologies.length - 5}
-                        </span>
-                      )}
+                    {/* Card Description body */}
+                    <div className="p-6 flex-grow flex flex-col space-y-4 justify-between">
+                      <div className="space-y-2">
+                        <h3 className="text-lg font-black uppercase tracking-wider text-white">
+                          {project.title}
+                        </h3>
+                        <p className="text-zinc-400 text-xs leading-relaxed line-clamp-3">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      {/* Tech Pills */}
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {project.technologies.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="bg-zinc-900 text-zinc-300 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 border border-zinc-800"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 5 && (
+                          <span className="bg-zinc-900 text-zinc-400 text-[9px] font-bold uppercase tracking-widest px-2 py-1 border border-zinc-800">
+                            +{project.technologies.length - 5}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>
